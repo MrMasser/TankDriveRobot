@@ -31,7 +31,7 @@ tested on your robot.
    label says ADIS16448, change the class and heading accessor in `Drivetrain.java`.
 6. Measure the camera transform and replace every value in `ROBOT_TO_CAMERA`.
 7. Set the PhotonVision camera nickname to `OV9281`, or change `CAMERA_NAME`.
-8. Set your team number in `.wpilib/wpilib_preferences.json` (currently 0).
+8. Verify your team number in `.wpilib/wpilib_preferences.json` (currently 2145).
 
 Never test direction, autonomous following, or pose assistance with the robot on
 the floor first. Put it on stable blocks, keep an emergency-stop operator ready,
@@ -75,6 +75,57 @@ controller direction, camera geometry, networking, or on-field behavior.
 The B-button example drives to the tag's exact field pose and is mainly an API
 example. For a real scoring/intake location, define a robot target pose offset from
 the tag, including robot bumper clearance, and command that pose instead.
+
+## Roller intake and second Xbox controller
+
+Keep the driver on Driver Station USB 0. Assign the operator Xbox to USB 1.
+The two independent mechanisms can run while the driver steers.
+
+| Operator in teleop | Action | Example motor target |
+|---|---|---|
+| Tap A | Lower and hold | 1.0 turn from zero |
+| Tap Y | Raise and hold | 0.0 turns |
+| Hold right bumper | Intake | +1200 RPM |
+| Hold left bumper | Eject | −900 RPM |
+
+Both bumpers together or neither stops the roller. Both face buttons together
+leave the existing pivot target unchanged. Disabling stops powered holding.
+Support the arm against gravity. Brake mode alone cannot secure a suspended arm.
+
+### Commissioning
+
+1. Connect both integrated Talon FX controllers to the roboRIO CAN bus. Use
+   Phoenix Tuner X to verify firmware and assign X44 pivot ID 3 and X60 roller
+   ID 4. Phoenix 6 version 26.3.1 is included in vendordeps.
+2. Before enabling, verify clearance and travel with the mechanism supported
+   and power isolated for mechanical work. Provide mechanical stops. The relative
+   encoder cannot tell where the arm started. There is no automatic homing switch.
+3. In `Constants.java` under `Intake`, set positive pivot movement to lower
+   the arm and positive roller speed to pull pieces in. Check direction with
+   the load disconnected first. Set the safe travel limit and both positions
+   using motor turns = arm degrees × reduction / 360. Keep
+   0 ≤ STOW_ROTATIONS < DEPLOY_ROTATIONS ≤ TRAVEL_LIMIT_ROTATIONS.
+   Select a repeatable zero near stow with clearance from the hard stop.
+4. With the arm secured at that physical zero and the robot disabled, hold
+   operator Back (View) + Start (Menu) for one second. This declares the current
+   position zero without moving the motor. Check Intake/Referenced and both
+   Configured indicators on SmartDashboard. Repeat after reboot, pivot reset
+   or lost reference. Never zero while deployed.
+5. Clear the area and test a short move first. Watch Intake/PivotRotations
+   and Intake/RollerRPM. Tune INTAKE_RPM and EJECT_RPM independently in motor
+   RPM. Rebuild and deploy after changes. The initial pivot limits are 3 V
+   and 25 A stator current. Verify holding under load and tune gains, motion
+   limits and gravity compensation as needed before relying on the arm.
+
+### Choreo event markers
+
+Use these exact marker names on a generated trajectory. Place `DeployIntake`
+first, allow measured time for travel, then use `IntakeIn`, `StopRoller`
+and `StowIntake`. Use `IntakeOut` to eject. Both roller directions time out
+after AUTO_ROLLER_SECONDS (2 s) or stop earlier on interruption or auto exit.
+Pivot markers select a target immediately. They do not wait for arrival.
+Roller operation is independent of pivot calibration and position. Check
+clearance in both positions. No trajectory or marker timing is supplied.
 
 ## PhotonVision setup and calibration
 

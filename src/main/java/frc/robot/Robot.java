@@ -23,6 +23,7 @@ public class Robot extends TimedRobot {
 
   @Override
   public void disabledInit() {
+    robotContainer.stopIntake();
     robotContainer.getDrivetrain().stop();
   }
 
@@ -35,10 +36,12 @@ public class Robot extends TimedRobot {
   @Override
   public void teleopInit() {
     if (autonomousCommand != null) autonomousCommand.cancel();
+    robotContainer.stopIntake();
   }
 
   @Override
   public void testInit() {
     CommandScheduler.getInstance().cancelAll();
+    robotContainer.stopIntake();
   }
 }

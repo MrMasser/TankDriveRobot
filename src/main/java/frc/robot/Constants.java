@@ -43,6 +43,25 @@ public final class Constants {
 
   public static final class Operator {
     public static final int DRIVER_PORT = 0;
+    public static final int OPERATOR_PORT = 1;
+  }
+
+  public static final class Intake {
+    public static final int PIVOT_ID = 3, ROLLER_ID = 4;
+    public static final boolean PIVOT_CLOCKWISE_POSITIVE = false;
+    public static final boolean ROLLER_CLOCKWISE_POSITIVE = false;
+
+    // Commissioning values only. Zero is a repeatable physical reference near stow.
+    public static final double STOW_ROTATIONS = 0.0;
+    public static final double DEPLOY_ROTATIONS = 1.0;
+    public static final double INTAKE_RPM = 1200;
+    public static final double EJECT_RPM = -900;
+
+    public static final double TRAVEL_LIMIT_ROTATIONS = 1.1;
+    public static final double CRUISE_RPS = 0.6, ACCEL_RPS2 = 1.2;
+    public static final double PIVOT_KP = 8.0;
+    public static final double ROLLER_KV = 0.12, ROLLER_KP = 0.15;
+    public static final double AUTO_ROLLER_SECONDS = 2.0;
   }
 
   public static final class Vision {

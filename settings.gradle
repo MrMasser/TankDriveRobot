@@ -1,0 +1,9 @@
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        maven { url = uri("https://frcmaven.wpi.edu/artifactory/release/") }
+    }
+}
+
+rootProject.name = "TankDriveRobot"

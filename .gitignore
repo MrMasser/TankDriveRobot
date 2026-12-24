@@ -1,0 +1,13 @@
+.gradle/
+.gradle-home/
+build/
+bin/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+*.log
+networktables.json
+networktables.json.bck
+simgui.json
